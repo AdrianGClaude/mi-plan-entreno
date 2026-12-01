@@ -146,6 +146,27 @@ nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(
 .rep button{width:34px;height:38px;color:var(--accent);font-size:18px;text-align:center}
 .rep b{min-width:26px;text-align:center;font-family:var(--font-display);font-size:20px;font-variant-numeric:tabular-nums}
 .icon.big2{width:60px;height:60px;font-size:32px;background:var(--accent-soft);color:var(--accent)}
+/* Progreso mensual */
+.streak{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.streak .card{margin-top:0}
+.big{font-family:var(--font-display);font-size:52px;line-height:1;font-variant-numeric:tabular-nums}
+.mnav{display:flex;align-items:center;gap:8px}
+.mnav h3{flex:1;text-align:center;font-size:24px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.cal .dow{font-size:11px;color:var(--muted);text-align:center;font-weight:600}
+.cd{aspect-ratio:1;min-height:40px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:14px;font-weight:600;border:1.5px solid transparent;background:var(--bg);color:var(--muted);text-align:center;line-height:1.1}
+.cd small{font-size:10px;font-weight:600;line-height:1}
+.cd.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.cd.plan{border-color:var(--accent);color:var(--accent);background:transparent}
+.cd.miss{border-color:var(--hot);color:var(--hot);background:transparent}
+.cd.today{outline:2px solid var(--fg);outline-offset:1px}
+.cd.sel{box-shadow:0 0 0 3px var(--accent-soft)}
+.calleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:12px}
+.calleg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px;border:1.5px solid}
+.rec{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin-top:10px}
+.delta{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.delta.up{color:var(--ok);background:var(--accent-soft)}
+.delta.eq{color:var(--muted);background:var(--bg)}
 .rkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
 .rkp{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:56px;min-width:0}
 .rkp[aria-pressed="true"]{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:-2px}
@@ -189,7 +210,7 @@ input,select{font:inherit;color:var(--fg);background:var(--surface);border:1px s
 /* ---------- Actualizaciones ----------
    APP_VERSION se sube en cada versión publicada. La app descarga la página publicada, lee su versión
    y, si es distinta, avisa y recarga. El plan y el historial están en el almacenamiento del navegador y se mantienen. */
-var APP_VERSION='2026-12-02.1';
+var APP_VERSION='2026-12-02.2';
 /* Versiones con formato AAAA-MM-DD.N: solo cuenta como actualización una versión MÁS NUEVA, nunca una distinta */
 function newerThan(a,b){
   var x=String(a).split('.'),y=String(b).split('.');
@@ -681,18 +702,23 @@ function cur(c){return CH[c].lv[S.lv[c]]}
 /* Un ejercicio añadido a mano puede fijar su propio nivel (it.lvl); si no, sigue tu nivel actual */
 function itemLv(it){return it.lvl!=null?it.lvl:S.lv[it.chain]}
 function itemL(it){return effL(CH[it.chain].lv[itemLv(it)],it.v)}
+/* Peso inicial (kg) sugerido para cada ejercicio con mancuerna, según el nivel. Se ajusta en la pestaña Semana. */
+var DBKG={'dbrow:0':14,'dbrow:1':12,'dbrow:2':10,'dbpress:0':12,'dbpress:1':8,'dbpress:2':8,
+ 'dbsquat:0':16,'dbsquat:1':12,'dbsquat:2':12,'dbhinge:0':16,'dbhinge:1':20,'dbhinge:2':10,
+ 'dbcurl:0':8,'dbcurl:1':6,'dbcurl:2':8,'dbtri:0':8,'dbtri:1':6,'dbtri:2':8,
+ 'dbcarry:0':20,'dbcarry:1':8,'dbcore:0':8,'dbcore:1':6,'dbcore:2':6};
 function buildPlan(p){
   var plan={0:[],1:[],2:[],3:[],4:[],5:[],6:[]};
   /* Cada entrada es una progresión (usa tu nivel) o un ejercicio fijo {c, l: nivel, sets, amt} */
   for(var d in p.days)plan[d]=p.days[d].map(function(e){
     if(typeof e==='string')return {id:uid(),chain:e,sets:3,amt:cur(e).amt};
-    var it={id:uid(),chain:e.c,sets:e.sets,amt:e.amt};if(e.l!=null)it.lvl=e.l;if(e.kg)it.kg=e.kg;return it});
+    var it={id:uid(),chain:e.c,sets:e.sets,amt:e.amt};if(e.l!=null)it.lvl=e.l;if(e.kg)it.kg=e.kg;else if(CH[e.c].db)it.kg=DBKG[e.c+':'+(e.l!=null?e.l:S.lv[e.c])]||0;return it});
   return plan;
 }
 var S;
 try{S=JSON.parse(localStorage.getItem('calistenia-v1'))}catch(e){S=null}
 if(!S||!S.plan){
-  S={v:5,lv:{},rest:0,setup:false,log:[],session:{date:key(),done:{}}};
+  S={v:6,lv:{},rest:0,setup:true,log:[],session:{date:key(),done:{}}};
   CHORDER.forEach(function(c){S.lv[c]=CH[c].db?0:1});
   S.plan=buildPlan(PROGS.filter(function(p){return p.id==='manc'})[0]);S.planName='Entrenamiento para Adrián';
 }
@@ -716,6 +742,12 @@ if(S.v<3){
 if(S.v<4){S.rest=0;S.v=4}
 /* v5: la actualización trae el plan «Entrenamiento para Adrián» y lo carga una sola vez; después puedes cambiarlo como quieras */
 if(S.v<5){var mp=PROGS.filter(function(p){return p.id==='manc'})[0];S.plan=buildPlan(mp);S.planName=mp.name;S.setup=true;S.v=5}
+/* v6: pesos iniciales en los ejercicios con mancuerna que todavía no tienen kg */
+if(S.v<6){
+  for(var m6 in S.plan)S.plan[m6].forEach(function(it){
+    if(CH[it.chain]&&CH[it.chain].db&&!it.kg){var k6=DBKG[it.chain+':'+itemLv(it)];if(k6)it.kg=k6}});
+  S.v=6;
+}
 CHORDER.forEach(function(c){if(S.lv[c]==null)S.lv[c]=CH[c].db?0:Math.min(1,CH[c].lv.length-1)});
 save();
 
@@ -855,9 +887,9 @@ var ICONS={
  rank:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6M10 17h4"/></svg>',
  hoy:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>',
  plan:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
- lib:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg>',
+ lib:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>',
  prog:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>'};
-var TABS=[['hoy','Entrenar'],['plan','Semana'],['lib','Progresiones'],['rank','Ranking'],['prog','Historial']];
+var TABS=[['hoy','Entrenar'],['plan','Semana'],['lib','Progreso'],['rank','Ranking'],['prog','Historial']];
 function renderNav(){
   document.getElementById('nav').innerHTML=TABS.map(function(t){
     return '<button data-a="tab" data-v="'+t[0]+'"'+(tab===t[0]?' aria-current="page"':'')+'>'+ICONS[t[0]]+t[1]+'</button>'}).join('');
@@ -912,12 +944,12 @@ function viewPlan(){
       '<div class="steppers"'+(ch.db?' style="grid-template-columns:repeat(3,1fr)"':'')+'>'+stepper('Series','sets',it.id,it.sets)+stepper(l.unit==='s'?'Segundos':'Reps','amt',it.id,it.amt)+(ch.db?stepper('Kg','kg',it.id,it.kg||0):'')+'</div>'+varChips(ch.lv[itemLv(it)],it.v,'data-a="var" data-id="'+it.id+'"')+
       '<div class="row" style="margin-top:8px">'+vid(l).replace('margin-top','margin-top')+'<span class="grow"></span><button class="chip" data-a="mv" data-id="'+it.id+'"'+(i===0?' disabled style="opacity:.4"':'')+'>↑ Subir</button><span class="grow"></span><button class="chip" data-a="del" data-id="'+it.id+'">Quitar</button></div></div>';
   });
-  return h+'<div style="margin-top:12px">'+LEGEND+'</div>'+progHtml;
+  var libHtml='<details class="card" id="catdet"'+(catOpen?' open':'')+'><summary style="cursor:pointer;font-weight:600;min-height:28px">Biblioteca de ejercicios y niveles</summary>'+catalogHtml()+'</details>';
+  return h+'<div style="margin-top:12px">'+LEGEND+'</div>'+progHtml+libHtml;
 }
 
-function viewLib(){
-  document.getElementById('title').textContent='Progresiones';
-  document.getElementById('sub').textContent='Marca en qué nivel estás en cada movimiento';
+/* Biblioteca de ejercicios y niveles: ahora vive al final de la pestaña Semana */
+function catalogHtml(){
   var h='<input id="q" type="search" placeholder="Buscar ejercicio (español o inglés)" autocomplete="off" value="'+esc(query)+'" aria-label="Buscar ejercicio" style="margin-top:12px">'+
     '<div id="res">'+resultsHtml()+'</div><div id="chains"'+(query.trim()?' hidden':'')+'>'+
     '<div class="note">Cada progresión va de más fácil a más difícil. Sube de nivel cuando completes <b>3 series</b> del objetivo con técnica limpia. Toca un movimiento para ver los niveles y los músculos.</div>';
@@ -1095,9 +1127,121 @@ function viewRank(){
   return h;
 }
 
+/* ---------- Progreso mensual: calendario, racha y récords ---------- */
+var MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+var pmo=0,psel=null,catOpen=false;
+function parseD(s){return new Date(s+'T00:00:00')}
+function sumN(a){return (a||[]).reduce(function(x,y){return x+(typeof y==='number'?y:0)},0)}
+function unitTxt(u){return u==='s'?' s':' reps'}
+/* Racha = entrenos seguidos sin saltarte ningún día de entreno planificado. Los días de descanso no la rompen. */
+function streakInfo(){
+  var logged={};S.log.forEach(function(l){logged[l.date]=1});
+  var dates=Object.keys(logged).sort();
+  if(!dates.length)return {cur:0,best:0};
+  var today=new Date();today.setHours(0,0,0,0);
+  var run=0,best=0;
+  for(var d=parseD(dates[0]);d<=today;d.setDate(d.getDate()+1)){
+    if(logged[key(d)]){run++;if(run>best)best=run}
+    else if(S.plan[dayIdx(d)].length>0&&d.getTime()<today.getTime())run=0;
+  }
+  return {cur:run,best:best};
+}
+function monthEntries(y,m){return S.log.filter(function(l){var d=parseD(l.date);return d.getFullYear()===y&&d.getMonth()===m})}
+function totals(entries){
+  var days={},sets=0,reps=0,secs=0;
+  entries.forEach(function(l){days[l.date]=1;l.items.forEach(function(i){
+    sets+=i.sets;var v=i.r?sumN(i.r):i.amt*i.sets;
+    if(i.unit==='s')secs+=v;else reps+=v})});
+  return {days:Object.keys(days).length,sets:sets,reps:reps,secs:secs};
+}
+function bestBetter(a,b){return !b||a.kg>b.kg||(a.kg===b.kg&&a.best>b.best)}
+function bestMap(entries){
+  var m={};
+  entries.forEach(function(l){l.items.forEach(function(i){
+    var vals=(i.r||[]).filter(function(x){return typeof x==='number'});
+    var c={best:vals.length?Math.max.apply(null,vals):i.amt,kg:i.kg||0,unit:i.unit,date:l.date,sets:i.sets};
+    if(bestBetter(c,m[i.name]))m[i.name]=c})});
+  return m;
+}
+function markTxt(c){return c.best+unitTxt(c.unit)+(c.kg?' · '+c.kg+' kg':'')}
+function dlt(a,b,suf){var d=Math.round((a-b)*10)/10;return '<span class="delta '+(d>0?'up':'eq')+'">'+(d>0?'+':'')+d+(suf||'')+'</span>'}
+
+function viewProgreso(){
+  var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var base=new Date(now.getFullYear(),now.getMonth()+pmo,1),y=base.getFullYear(),mo=base.getMonth();
+  document.getElementById('title').textContent='Progreso';
+  document.getElementById('sub').textContent=MESES[mo]+' '+y;
+  var st=streakInfo(),ent=monthEntries(y,mo),pm=new Date(y,mo-1,1),pent=monthEntries(pm.getFullYear(),pm.getMonth());
+  var tot=totals(ent),ptot=totals(pent);
+  var logged={};S.log.forEach(function(l){logged[l.date]=l});
+  var firstLog=S.log.length?S.log.map(function(l){return l.date}).sort()[0]:null;
+  var h='<div class="streak"><div class="card"><div class="muted">RACHA ACTUAL</div><div class="big">'+st.cur+'</div><div class="muted">'+(st.cur===1?'entreno seguido':'entrenos seguidos')+'</div></div>'+
+    '<div class="card"><div class="muted">MEJOR RACHA</div><div class="big">'+st.best+'</div><div class="muted">'+(st.best===1?'entreno':'entrenos')+'</div></div></div>'+
+    '<div class="muted" style="margin-top:8px">Los días de descanso no rompen la racha. La rompe saltarte un día de entreno planificado.</div>';
+  /* calendario */
+  var first=new Date(y,mo,1),nd=new Date(y,mo+1,0).getDate(),lead=dayIdx(first);
+  h+='<div class="card"><div class="mnav"><button class="icon" data-a="pmonth" data-v="-1" aria-label="Mes anterior">‹</button><h3>'+MESES[mo]+' '+y+'</h3>'+
+    '<button class="icon" data-a="pmonth" data-v="1" aria-label="Mes siguiente"'+(pmo>=0?' disabled style="opacity:.3"':'')+'>›</button></div><div class="cal">'+
+    DAYS.map(function(d){return '<div class="dow">'+d+'</div>'}).join('');
+  for(var i=0;i<lead;i++)h+='<div></div>';
+  for(var dn=1;dn<=nd;dn++){
+    var d=new Date(y,mo,dn),k=key(d),done=!!logged[k],sched=S.plan[dayIdx(d)].length>0,past=d<today,isToday=d.getTime()===today.getTime();
+    var cls,sym,lab;
+    if(done){cls='done';sym='✓';lab='entrenado'}
+    else if(sched&&!past){cls='plan';sym='●';lab='entreno planificado'}
+    else if(sched&&past&&firstLog&&k>firstLog){cls='miss';sym='✕';lab='entreno no hecho'}
+    else{cls='rest';sym='–';lab='descanso'}
+    h+='<button class="cd '+cls+(isToday?' today':'')+(psel===k?' sel':'')+'" data-a="pday" data-v="'+k+'" aria-label="'+dn+' de '+MESES[mo]+', '+lab+'">'+dn+'<small>'+sym+'</small></button>';
+  }
+  h+='</div><div class="calleg"><span><i style="background:var(--ok);border-color:var(--ok)"></i>Entrenado</span><span><i style="border-color:var(--accent)"></i>Entreno planificado</span><span><i style="border-color:var(--hot)"></i>No hecho</span><span><i style="background:var(--bg);border-color:var(--line)"></i>Descanso</span></div>';
+  if(psel&&psel.slice(0,7)===y+'-'+String(mo+1).padStart(2,'0')){
+    var pd=parseD(psel),le=logged[psel];
+    h+='<div class="mdet" style="margin-top:12px"><b>'+DAYNAMES[dayIdx(pd)]+' '+pd.getDate()+'</b>';
+    if(le){h+=S.log.filter(function(l){return l.date===psel}).map(function(l){return l.items.map(function(i){return esc(i.name)+': '+(i.r?i.r.join(' · ')+unitTxt(i.unit):fmt(i.sets,i.amt,i.unit))+(i.kg?' · '+i.kg+' kg':'')}).join('<br>')}).join('<br>')}
+    else if(S.plan[dayIdx(pd)].length){h+=(pd<today?'Entreno planificado sin guardar':'Entreno planificado')+':<br>'+S.plan[dayIdx(pd)].map(function(it){return esc(itemL(it).name)}).join('<br>')}
+    else h+='Día de descanso.';
+    h+='</div>';
+  }
+  h+='</div>';
+  /* resumen del mes */
+  h+='<div class="stats" style="margin-top:12px"><div class="stat"><b>'+tot.days+'</b><span>entrenos</span>'+(pent.length?'<div style="margin-top:4px">'+dlt(tot.days,ptot.days)+'</div>':'')+'</div>'+
+    '<div class="stat"><b>'+tot.sets+'</b><span>series</span>'+(pent.length?'<div style="margin-top:4px">'+dlt(tot.sets,ptot.sets)+'</div>':'')+'</div>'+
+    '<div class="stat"><b>'+tot.reps+'</b><span>repeticiones</span>'+(pent.length?'<div style="margin-top:4px">'+dlt(tot.reps,ptot.reps)+'</div>':'')+'</div></div>';
+  if(pent.length)h+='<div class="muted" style="margin-top:6px">Los cambios comparan con '+MESES[pm.getMonth()].toLowerCase()+'.</div>';
+  /* últimos 6 meses */
+  var ms=[];for(var j=5;j>=0;j--){var dm=new Date(y,mo-j,1);ms.push({l:MESES[dm.getMonth()].slice(0,3),n:totals(monthEntries(dm.getFullYear(),dm.getMonth())).days})}
+  var mx=Math.max.apply(null,ms.map(function(m){return m.n}).concat([1]));
+  h+='<div class="card"><b>Entrenos por mes</b><div class="bars">'+ms.map(function(m){return '<div><span>'+m.n+'</span><i style="height:'+(m.n/mx*62)+'px"></i><span>'+m.l+'</span></div>'}).join('')+'</div></div>';
+  /* progreso del mes por ejercicio */
+  var mb=bestMap(ent),before=bestMap(S.log.filter(function(l){return parseD(l.date)<base})),names=Object.keys(mb);
+  h+='<div class="card"><b>Progreso del mes</b><div class="muted">Tu mejor serie de cada ejercicio este mes, comparada con lo mejor que habías hecho antes.</div>';
+  if(!names.length)h+='<div class="muted" style="margin-top:10px">Aún no hay entrenos guardados en '+MESES[mo].toLowerCase()+'.</div>';
+  names.sort().forEach(function(n){
+    var c=mb[n],b=before[n],tag;
+    if(!b)tag='<span class="delta up">Primera vez</span>';
+    else if(c.kg!==b.kg)tag=dlt(c.kg,b.kg,' kg');
+    else tag=dlt(c.best,b.best,c.unit==='s'?' s':' reps');
+    h+='<div class="rec"><div class="grow"><b>'+esc(n)+'</b><div class="muted">'+markTxt(c)+'</div></div>'+tag+'</div>';
+  });
+  h+='</div>';
+  /* récords */
+  var all=bestMap(S.log),per=S.log.map(function(l){return {sets:l.items.reduce(function(a,i){return a+i.sets},0),reps:l.items.reduce(function(a,i){return a+(i.unit==='s'?0:(i.r?sumN(i.r):i.amt*i.sets))},0)}});
+  var bestSets=per.length?Math.max.apply(null,per.map(function(p){return p.sets})):0,bestReps=per.length?Math.max.apply(null,per.map(function(p){return p.reps})):0;
+  var byMonth={};S.log.forEach(function(l){var k=l.date.slice(0,7);(byMonth[k]=byMonth[k]||{})[l.date]=1});
+  var bestMonth=0;for(var k in byMonth)bestMonth=Math.max(bestMonth,Object.keys(byMonth[k]).length);
+  h+='<div class="card"><b>Récords</b><div class="stats" style="margin-top:10px"><div class="stat"><b>'+st.best+'</b><span>mejor racha</span></div><div class="stat"><b>'+bestMonth+'</b><span>entrenos en un mes</span></div><div class="stat"><b>'+S.log.length+'</b><span>entrenos totales</span></div></div>'+
+    '<div class="stats" style="margin-top:8px;grid-template-columns:repeat(2,1fr)"><div class="stat"><b>'+bestSets+'</b><span>series en un entreno</span></div><div class="stat"><b>'+bestReps+'</b><span>reps en un entreno</span></div></div>';
+  var an=Object.keys(all).sort(function(a,b){return all[b].date<all[a].date?-1:all[b].date>all[a].date?1:0});
+  if(!an.length)h+='<div class="muted" style="margin-top:10px">Cuando guardes tu primer entreno aparecerán aquí tus mejores marcas.</div>';
+  else h+='<div style="margin-top:10px" class="muted">Mejor serie de cada ejercicio</div>'+an.map(function(n){
+    var c=all[n],dd=parseD(c.date),isNew=c.date.slice(0,7)===y+'-'+String(mo+1).padStart(2,'0');
+    return '<div class="rec"><div class="grow"><b>'+esc(n)+'</b><div class="muted">'+markTxt(c)+' · '+dd.getDate()+'/'+(dd.getMonth()+1)+'</div></div>'+(isNew?'<span class="tag p">Récord del mes</span>':'')+'</div>'}).join('');
+  return h+'</div>';
+}
+
 function render(){
   renderNav();
-  document.getElementById('view').innerHTML=tab==='hoy'?viewHoy():tab==='plan'?viewPlan():tab==='lib'?viewLib():tab==='rank'?viewRank():viewProg();
+  document.getElementById('view').innerHTML=tab==='hoy'?viewHoy():tab==='plan'?viewPlan():tab==='lib'?viewProgreso():tab==='rank'?viewRank():viewProg();
 }
 function openSheet(){
   sheetQ='';
@@ -1116,7 +1260,7 @@ document.addEventListener('click',function(ev){
   function item(){return items.filter(function(i){return i.id===id})[0]}
   if(a==='tab'){tab=v;if(v==='lib')S.setup=true;save();render();window.scrollTo(0,0);return}
   if(a==='goplan'){tab='plan';render();return}
-  if(a==='gotolv'){tab='lib';S.setup=true;save();render();window.scrollTo(0,0);return}
+  if(a==='gotolv'){tab='plan';catOpen=true;S.setup=true;save();render();window.scrollTo(0,0);return}
   if(a==='day'){selDay=+v;render();return}
   if(a==='rest'){S.rest=+v;save();render();return}
   if(a==='set'){
@@ -1170,7 +1314,7 @@ document.addEventListener('click',function(ev){
   if(a==='close'){closeSheet();return}
   if(a==='pick'){
     var pl=v!=null&&+v!==S.lv[c]?+v:null,ni={id:uid(),chain:c,sets:3,amt:0};
-    if(pl!=null)ni.lvl=pl;ni.amt=itemL(ni).amt;
+    if(pl!=null)ni.lvl=pl;ni.amt=itemL(ni).amt;if(CH[c].db)ni.kg=DBKG[c+':'+itemLv(ni)]||0;
     items.push(ni);save();closeSheet();render();return}
   if(a==='prog'){
     if(askProg===v){var chosen=PROGS.filter(function(p){return p.id===v})[0];S.plan=buildPlan(chosen);S.planName=chosen.name;askProg=null;
@@ -1178,6 +1322,8 @@ document.addEventListener('click',function(ev){
     else askProg=v;
     render();return}
   if(a==='rkpart'){selPart=v;render();return}
+  if(a==='pmonth'){pmo=Math.min(0,pmo+(+v));psel=null;render();return}
+  if(a==='pday'){psel=psel===v?null:v;render();return}
   if(a==='var'){
     for(var vd in S.plan)S.plan[vd].forEach(function(x){if(x.id===id){x.v=+b.dataset.vi;if(!x.v)delete x.v}});
     save();render();return}
@@ -1288,6 +1434,8 @@ function ddEnd(ev){
 }
 document.addEventListener('pointerup',ddEnd);
 document.addEventListener('pointercancel',ddEnd);
+/* recuerda si la biblioteca de Semana está abierta, para que no se cierre al actualizar la pantalla */
+document.addEventListener('toggle',function(ev){if(ev.target&&ev.target.id==='catdet')catOpen=ev.target.open},true);
 document.addEventListener('input',function(ev){
   if(ev.target.id==='sq'){sheetQ=ev.target.value;document.getElementById('sres').innerHTML=sheetList();return}
   if(ev.target.id!=='q')return;
