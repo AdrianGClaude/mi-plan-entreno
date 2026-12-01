@@ -189,7 +189,13 @@ input,select{font:inherit;color:var(--fg);background:var(--surface);border:1px s
 /* ---------- Actualizaciones ----------
    APP_VERSION se sube en cada versión publicada. La app descarga la página publicada, lee su versión
    y, si es distinta, avisa y recarga. El plan y el historial están en el almacenamiento del navegador y se mantienen. */
-var APP_VERSION='2026-12-01.2';
+var APP_VERSION='2026-12-02.1';
+/* Versiones con formato AAAA-MM-DD.N: solo cuenta como actualización una versión MÁS NUEVA, nunca una distinta */
+function newerThan(a,b){
+  var x=String(a).split('.'),y=String(b).split('.');
+  if(x[0]!==y[0])return x[0]>y[0];
+  return (parseInt(x[1],10)||0)>(parseInt(y[1],10)||0);
+}
 var upd={state:'',newer:null};
 function fetchLive(){
   var u=location.href.split('#')[0];
@@ -207,13 +213,13 @@ function checkUpdate(manual){
     window.__upd=function(j){
       var o={};try{o=JSON.parse(j)}catch(e){o={error:1}}
       if(o.error){upd.state='unknown';upd.err=String(o.error)}
-      else{upd.newer=o.latest&&o.latest!==APP_VERSION?o.latest:null;upd.state=upd.newer?'new':'latest'}
+      else{upd.newer=o.latest&&newerThan(o.latest,APP_VERSION)?o.latest:null;upd.state=upd.newer?'new':'latest'}
       renderUpd();
     };
     NATIVE.check(updUrl);return;
   }
   if(manual){upd.state='checking';renderUpd()}
-  return fetchLive().then(function(v){upd.newer=v!==APP_VERSION?v:null;upd.state=upd.newer?'new':'latest'})
+  return fetchLive().then(function(v){upd.newer=newerThan(v,APP_VERSION)?v:null;upd.state=upd.newer?'new':'latest'})
     .catch(function(){upd.state='unknown'}).then(renderUpd);
 }
 function doUpdate(auto){
@@ -659,7 +665,7 @@ var PROGS=[
    0:[{c:'push',l:3,sets:3,amt:8},{c:'vtap',l:1,sets:4,amt:6},{c:'coreL',l:0,sets:3,amt:30},{c:'pullh',l:0,sets:3,amt:8},{c:'pushv',l:2,sets:3,amt:10},{c:'seat',l:1,sets:2,amt:10},{c:'coreS',l:1,sets:3,amt:45}],
    2:['pullv','pullh','dips','vtap','coreD'],
    4:['push','pushv','dips','pullh','coreL']}},
- {id:'manc',name:'Mancuerna y barra (4 días)',desc:'Para tener una mancuerna grande y una barra de dominadas. Lunes y jueves, tren superior. Martes y viernes, piernas y core.',days:{
+ {id:'manc',name:'Entrenamiento para Adrián',desc:'4 días con una mancuerna grande y barra de dominadas. Lunes y jueves, tren superior. Martes y viernes, piernas y core.',days:{
    0:[{c:'pullv',l:4,sets:3,amt:3},{c:'push',l:3,sets:3,amt:10},{c:'dbrow',l:0,sets:3,amt:10},{c:'dbpress',l:1,sets:3,amt:8},{c:'dips',l:1,sets:3,amt:10},{c:'coreS',l:2,sets:3,amt:40}],
    1:[{c:'dbsquat',l:0,sets:4,amt:12},{c:'dbhinge',l:0,sets:3,amt:12},{c:'dbsquat',l:1,sets:3,amt:10},{c:'calf',l:1,sets:3,amt:15},{c:'coreD',l:2,sets:3,amt:10},{c:'dbcore',l:1,sets:3,amt:20}],
    3:[{c:'pullv',l:2,sets:3,amt:4},{c:'dbpress',l:0,sets:3,amt:10},{c:'dbrow',l:1,sets:3,amt:8},{c:'pushv',l:0,sets:3,amt:8},{c:'dbcurl',l:0,sets:3,amt:12},{c:'dbtri',l:0,sets:3,amt:12},{c:'dbcarry',l:0,sets:3,amt:30}],
@@ -686,9 +692,9 @@ function buildPlan(p){
 var S;
 try{S=JSON.parse(localStorage.getItem('calistenia-v1'))}catch(e){S=null}
 if(!S||!S.plan){
-  S={v:4,lv:{},rest:0,setup:false,log:[],session:{date:key(),done:{}}};
+  S={v:5,lv:{},rest:0,setup:false,log:[],session:{date:key(),done:{}}};
   CHORDER.forEach(function(c){S.lv[c]=CH[c].db?0:1});
-  S.plan=buildPlan(PROGS[0]);
+  S.plan=buildPlan(PROGS.filter(function(p){return p.id==='manc'})[0]);S.planName='Entrenamiento para Adrián';
 }
 function save(){try{localStorage.setItem('calistenia-v1',JSON.stringify(S))}catch(e){}}
 if(!S.session||S.session.date!==key())S.session={date:key(),done:{}};
@@ -708,6 +714,8 @@ if(S.v<3){
 }
 /* v4: descanso automático recomendado por ejercicio */
 if(S.v<4){S.rest=0;S.v=4}
+/* v5: la actualización trae el plan «Entrenamiento para Adrián» y lo carga una sola vez; después puedes cambiarlo como quieras */
+if(S.v<5){var mp=PROGS.filter(function(p){return p.id==='manc'})[0];S.plan=buildPlan(mp);S.planName=mp.name;S.setup=true;S.v=5}
 CHORDER.forEach(function(c){if(S.lv[c]==null)S.lv[c]=CH[c].db?0:Math.min(1,CH[c].lv.length-1)});
 save();
 
@@ -890,7 +898,7 @@ function stepper(label,field,id,val){
   return '<div class="stp"><small>'+label+'</small><div class="ctl"><button data-a="step" data-f="'+field+'" data-id="'+id+'" data-d="-1" aria-label="Menos '+label+'">−</button><output>'+val+'</output><button data-a="step" data-f="'+field+'" data-id="'+id+'" data-d="1" aria-label="Más '+label+'">+</button></div></div>';
 }
 function viewPlan(){
-  document.getElementById('title').textContent='Mi semana';
+  document.getElementById('title').textContent=S.planName||'Mi semana';
   document.getElementById('sub').textContent='Arrastra ⠿ un ejercicio, o una letra de día para mover todo el día';
   var progHtml='<details class="card"'+(askProg?' open':'')+'><summary style="cursor:pointer;font-weight:600;min-height:28px">Cargar un programa por objetivo</summary><div class="muted" style="margin-top:6px">Sustituye tu semana actual.</div><div class="progs">'+PROGS.map(function(p){
     var ask=askProg===p.id;
@@ -1165,7 +1173,7 @@ document.addEventListener('click',function(ev){
     if(pl!=null)ni.lvl=pl;ni.amt=itemL(ni).amt;
     items.push(ni);save();closeSheet();render();return}
   if(a==='prog'){
-    if(askProg===v){S.plan=buildPlan(PROGS.filter(function(p){return p.id===v})[0]);askProg=null;
+    if(askProg===v){var chosen=PROGS.filter(function(p){return p.id===v})[0];S.plan=buildPlan(chosen);S.planName=chosen.name;askProg=null;
       for(var k=0;k<7;k++){if(S.plan[k].length){selDay=k;break}}save()}
     else askProg=v;
     render();return}
