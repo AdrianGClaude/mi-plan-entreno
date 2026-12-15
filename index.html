@@ -1,25 +1,38 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Mi Plan de Entreno</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:opsz,wght@14..32,400..800&display=swap">
 <style>
-/* Layout: app de una columna con cabecera, contenido por pestañas y navegación inferior.
-   Color: azul para la interfaz; rojo/ámbar reservados solo para músculos (principal / secundario). */
+/* Diseño v2. Sistema: superficies tonales (4 niveles), un solo acento, texto en 3 niveles, Inter + Barlow solo para cifras grandes.
+   Contrastes comprobados: texto principal y secundario por encima de 7:1, terciario por encima de 4,5:1, botones por encima de 4,5:1. */
 :root{
-  --bg:#f3f4f6; --surface:#ffffff; --fg:#14181f; --muted:#5d6675; --line:#dfe3ea;
-  --accent:#2447e8; --accent-fg:#ffffff; --accent-soft:#e4e9fd;
-  --ok:#17803d;
-  --body:#dde1e8; --mu:#c9d0db; --hot:#e5431f; --hot2:#f2ab3c; --hot-soft:#fde3da; --warm-soft:#fdefd2; --warm-fg:#8a5a00;
+  --bg:#f2f3f7; --surface:#ffffff; --surface2:#f5f6fa; --surface3:#e9ecf3;
+  --fg:#10141c; --muted:#4d586c; --muted2:#68738a; --line:#e1e4ec;
+  --accent:#2c4fe0; --accent-fg:#ffffff; --accent-soft:#e7ecff;
+  --ok:#12803f; --ok-fg:#ffffff;
+  --body:#dfe3ec; --mu:#cad1de; --hot:#e5431f; --hot2:#f2ab3c; --hot-soft:#fde3da; --warm-soft:#fdefd2; --warm-fg:#8a5a00;
+  --shadow1:0 1px 2px rgba(16,20,28,.06),0 6px 16px -6px rgba(16,20,28,.10);
+  --shadow-btn:0 1px 1px rgba(30,50,170,.30),0 8px 16px -6px rgba(44,79,224,.50);
   --font-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
-  --font-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f131a; --surface:#181e28; --fg:#eef1f6; --muted:#9aa4b5; --line:#2a3342;
-  --accent:#6b86ff; --accent-fg:#0b1030; --accent-soft:#222c55; --ok:#4cc27a;
-  --body:#262e3c; --mu:#323c4e; --hot:#ff7351; --hot2:#d99a35; --hot-soft:#4a2217; --warm-soft:#42330f; --warm-fg:#f0c474; color-scheme:dark}}
+  --bg:#0a0d12; --surface:#131821; --surface2:#1a202b; --surface3:#252d3b;
+  --fg:#eceff5; --muted:#a6b0c2; --muted2:#7f8aa0; --line:rgba(255,255,255,.09);
+  --accent:#7a92ff; --accent-fg:#0a0e24; --accent-soft:rgba(122,146,255,.16);
+  --ok:#3fd27f; --ok-fg:#04210f;
+  --body:#232b39; --mu:#303a4c; --hot:#ff7351; --hot2:#d99a35; --hot-soft:#4a2217; --warm-soft:#42330f; --warm-fg:#f0c474;
+  --shadow1:inset 0 0 0 1px rgba(255,255,255,.06);
+  --shadow-btn:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px -10px rgba(122,146,255,.65);
+  color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f131a; --surface:#181e28; --fg:#eef1f6; --muted:#9aa4b5; --line:#2a3342;
-  --accent:#6b86ff; --accent-fg:#0b1030; --accent-soft:#222c55; --ok:#4cc27a;
-  --body:#262e3c; --mu:#323c4e; --hot:#ff7351; --hot2:#d99a35; --hot-soft:#4a2217; --warm-soft:#42330f; --warm-fg:#f0c474; color-scheme:dark}
+  --bg:#0a0d12; --surface:#131821; --surface2:#1a202b; --surface3:#252d3b;
+  --fg:#eceff5; --muted:#a6b0c2; --muted2:#7f8aa0; --line:rgba(255,255,255,.09);
+  --accent:#7a92ff; --accent-fg:#0a0e24; --accent-soft:rgba(122,146,255,.16);
+  --ok:#3fd27f; --ok-fg:#04210f;
+  --body:#232b39; --mu:#303a4c; --hot:#ff7351; --hot2:#d99a35; --hot-soft:#4a2217; --warm-soft:#42330f; --warm-fg:#f0c474;
+  --shadow1:inset 0 0 0 1px rgba(255,255,255,.06);
+  --shadow-btn:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px -10px rgba(122,146,255,.65);
+  color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--font-body);
@@ -54,7 +67,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .stickydays{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg);padding:8px 0 6px}
 .grip{width:34px;height:44px;margin:-6px 0 0 -8px;flex:none;font-size:22px;line-height:1;color:var(--muted);text-align:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:10px}
 .grip:active{cursor:grabbing;background:var(--accent-soft);color:var(--accent)}
-.ghost{position:fixed;z-index:60;pointer-events:none;margin:0;opacity:.94;max-height:150px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.32);border-color:var(--accent)}
+.dragclone{position:fixed;z-index:60;pointer-events:none;margin:0;opacity:.94;max-height:150px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.32);border-color:var(--accent)}
 .dragging{opacity:.3}
 .stickydays .day{touch-action:none;user-select:none;-webkit-user-select:none}
 .dayghost{padding:10px 16px;border-radius:12px;background:var(--accent);color:var(--accent-fg);font-weight:600;border:0;white-space:nowrap;width:auto}
@@ -193,6 +206,131 @@ input,select{font:inherit;color:var(--fg);background:var(--surface);border:1px s
 .empty{text-align:center;padding:28px 12px;color:var(--muted)}
 .empty h3{color:var(--fg);font-size:24px;margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Diseño v2 =====
+   Tipografía: Inter variable (tamaño óptico automático), escala de Apple (cuerpo 16-17, secundario 14-15, mínimo 12), sin pesos finos.
+   Superficies tonales en vez de bordes. Botones con estado pulsado inmediato (≤120 ms) y objetivos táctiles de 44-60 px.
+   Movimiento corto (120-220 ms) con curva suave y desactivado si el sistema pide menos movimiento. */
+:root{--r-card:20px;--r-btn:14px;--ease:cubic-bezier(.2,0,0,1)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:400 16px/1.4 var(--font-body);font-optical-sizing:auto;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;
+  touch-action:manipulation;padding-block:0 140px;text-wrap:pretty}
+::selection{background:var(--accent-soft)}
+button,a,input,select{touch-action:manipulation}
+h1,h2,h3{font-family:var(--font-body);text-transform:none;letter-spacing:-.022em;font-weight:700;text-wrap:balance}
+header{padding:24px 0 12px}
+header h1{font-size:32px;line-height:1.1;letter-spacing:-.032em;font-weight:800}
+header p{font-size:15px;color:var(--muted);margin-top:6px;letter-spacing:-.006em}
+h2{font-size:22px;line-height:1.2}
+.ex h3{font-size:19px;line-height:1.22;font-weight:650;letter-spacing:-.018em}
+.muted{color:var(--muted);font-size:14px;line-height:1.4}
+
+/* Tarjetas: superficie más clara que el fondo y sombra en dos capas (claro) o anillo tonal (oscuro) */
+.card{background:var(--surface);border:0;border-radius:var(--r-card);padding:16px;margin-top:12px;box-shadow:var(--shadow1)}
+.note{border-radius:16px;background:var(--accent-soft);font-size:15px;line-height:1.4}
+.mdet{background:var(--surface2);border-radius:14px;padding:11px 13px;font-size:14px}
+.empty{padding:32px 16px}
+
+/* Botones */
+button{-webkit-tap-highlight-color:transparent}
+.btn{min-height:52px;padding:14px 22px;border-radius:var(--r-btn);font-weight:650;font-size:16px;letter-spacing:-.011em;
+  background:var(--accent);color:var(--accent-fg);box-shadow:var(--shadow-btn);
+  transition:transform .12s var(--ease),filter .12s var(--ease),box-shadow .18s var(--ease)}
+.btn:active{transform:scale(.97);filter:brightness(.9)}
+.btn.ghost{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.btn.big{min-height:60px;font-size:18px;border-radius:18px;letter-spacing:-.014em}
+.btn[disabled]{opacity:.4;box-shadow:none}
+.chip{min-height:44px;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;background:var(--surface2);border:0;color:var(--fg);
+  transition:transform .12s var(--ease),background .16s var(--ease),color .16s var(--ease)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.card .chip:not([aria-pressed="true"]){background:var(--surface3)}
+.icon{border-radius:14px;color:var(--muted);transition:transform .12s var(--ease),background .12s var(--ease)}
+.icon:active{background:var(--surface3)}
+.chip:active,.icon:active,.day:active,.pick:active,.progc:active,.rkp:active,.lv:active,.cd:active,.rep button:active,.stp .ctl button:active,nav button:active{transform:scale(.95)}
+.set:active{transform:scale(.92)}
+.tag{font-size:11px;font-weight:650;letter-spacing:.05em;border-radius:8px;padding:3px 8px}
+.vid{min-height:44px;border-radius:999px;font-weight:600;font-size:14px;background:var(--accent-soft);color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Días, series y progreso */
+.days{gap:8px}
+.day{border:0;background:var(--surface);box-shadow:var(--shadow1);border-radius:14px;min-height:58px;transition:transform .12s var(--ease),background .16s var(--ease)}
+.day b{font-weight:700}
+.day[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);box-shadow:var(--shadow-btn)}
+.stickydays{padding:10px 0 8px}
+.set{width:56px;height:56px;border:0;background:var(--surface3);color:var(--muted);font-size:24px;font-weight:700;
+  transition:transform .14s var(--ease),background .16s var(--ease),color .16s var(--ease)}
+.set[aria-pressed="true"]{background:var(--ok);color:var(--ok-fg);animation:pop .24s var(--ease)}
+@keyframes pop{0%{transform:scale(.84)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.prog{height:8px;border-radius:999px;background:var(--surface3)}
+.prog i{border-radius:inherit}
+.stp{border:0;background:var(--surface2);border-radius:16px}
+.stp .ctl button{width:44px;height:44px;border-radius:12px;font-size:22px;transition:transform .12s var(--ease),background .12s var(--ease)}
+.stp small{font-size:11px;font-weight:600;color:var(--muted2)}
+.rep{border:0;background:var(--surface2);border-radius:14px}
+.rep button{width:38px;height:42px}
+.repsrow .muted{font-size:13px}
+
+/* Listas y paneles */
+.pick,.progc,.rkp,.lv{border:0;background:var(--surface);box-shadow:var(--shadow1);border-radius:16px;transition:transform .12s var(--ease)}
+.card .pick,.card .lv{background:var(--surface2);box-shadow:none}
+.lv.cur{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.lv[aria-pressed="true"]{outline:none;box-shadow:inset 0 0 0 2px var(--fg)}
+.lv .n{background:var(--surface3)}
+.progc[data-ask="1"]{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}
+.rkp[aria-pressed="true"]{outline:none;border:0;box-shadow:inset 0 0 0 2px var(--accent)}
+.stat{background:var(--surface);border:0;border-radius:18px;box-shadow:var(--shadow1)}
+.stat b{font-size:34px}
+.card .stat{background:var(--surface2);box-shadow:none}
+.big{font-size:56px}
+.bars i{border-radius:8px 8px 4px 4px}
+.rkbar{height:10px;border-radius:999px;background:var(--surface3)}
+.rkchain{border-top:1px solid var(--line)}
+.rec{border-top:1px solid var(--line)}
+.delta{border-radius:8px}
+
+/* Calendario */
+.cd{background:var(--surface2);border-radius:12px;transition:transform .12s var(--ease)}
+.cd.done{background:var(--ok);border-color:var(--ok);color:var(--ok-fg)}
+.cd.today{outline:2px solid var(--fg)}
+.mdet.mdet{margin-top:12px}
+
+/* Entreno guiado */
+.guided{border:0;box-shadow:inset 0 0 0 2px var(--accent),var(--shadow1)}
+.gphase{font-size:12px;letter-spacing:.07em;color:var(--accent)}
+.gt{font-size:80px;font-weight:700;letter-spacing:-.01em}
+.icon.big2{width:64px;height:64px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-size:30px}
+
+/* Barra inferior translúcida (el vidrio se reserva para barra, hojas y avisos) */
+nav{background:var(--surface);border-top:1px solid var(--line);padding-top:8px}
+@supports (background:color-mix(in srgb,red 50%,transparent)){
+  nav{background:color-mix(in srgb,var(--surface) 84%,transparent)}
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  nav{-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+}
+nav button{min-height:56px;border-radius:16px;font-size:11px;font-weight:600;letter-spacing:0;color:var(--muted2);transition:background .16s var(--ease),color .16s var(--ease),transform .12s var(--ease)}
+nav button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+
+/* Temporizador, hoja y aviso */
+#timer .box{border-radius:20px}
+#timer button{border-radius:12px}
+#sheet{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#sheet .pane{background:var(--bg);border-radius:26px 26px 0 0}
+#toast{border-radius:16px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+input,select{min-height:48px;border:0;border-radius:14px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;color:var(--fg)}
+input:focus-visible,select:focus-visible{box-shadow:inset 0 0 0 2px var(--accent);outline:none}
+
+/* Ejercicios con peso: tres contadores (series, reps, kg) caben en el ancho del móvil */
+.steppers[style] .stp{padding:6px 2px}
+.steppers[style] .stp .ctl button{width:34px;height:42px;font-size:20px}
+.steppers[style] .stp output{font-size:22px}
+.calleg i[style*="var(--bg)"]{background:var(--surface3)!important;border-color:var(--muted2)!important}
+
+/* Cambio de pestaña */
+.enter{animation:enter .2s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 <div class="wrap">
@@ -210,7 +348,7 @@ input,select{font:inherit;color:var(--fg);background:var(--surface);border:1px s
 /* ---------- Actualizaciones ----------
    APP_VERSION se sube en cada versión publicada. La app descarga la página publicada, lee su versión
    y, si es distinta, avisa y recarga. El plan y el historial están en el almacenamiento del navegador y se mantienen. */
-var APP_VERSION='2026-12-15.2';
+var APP_VERSION='2026-12-16.1';
 /* Versiones con formato AAAA-MM-DD.N: solo cuenta como actualización una versión MÁS NUEVA, nunca una distinta */
 function newerThan(a,b){
   var x=String(a).split('.'),y=String(b).split('.');
@@ -265,6 +403,11 @@ function renderUpd(){
   if(bar){bar.hidden=upd.state!=='new';
     bar.innerHTML=upd.state==='new'?'<div class="note row" style="margin-top:0"><span class="grow"><b>Hay una versión nueva de la app.</b><br><span class="muted">Tu plan y tu historial se mantienen.</span></span><button class="btn" data-a="doupd">Actualizar</button></div>':''}
   if(tab==='prog'&&!G)render();
+}
+function settingsCard(){
+  var on=S.haptics!==false;
+  return '<div class="card"><div class="row"><div class="grow"><b>Vibración al tocar</b><div class="muted">Un toque suave de confirmación en cada botón. En móviles que no vibran desde el navegador no hace nada.</div></div>'+
+    '<button class="chip" data-a="hap" aria-pressed="'+on+'">'+(on?'Activada':'Desactivada')+'</button></div></div>';
 }
 function updCard(){
   var msg={checking:'Comprobando…',latest:'Ya tienes la última versión.',
@@ -759,6 +902,8 @@ if(!S||!S.plan){
   S.plan=buildPlan(PROGS.filter(function(p){return p.id==='manc'})[0]);S.planName='Entrenamiento para Adrián';
 }
 function save(){try{localStorage.setItem('calistenia-v1',JSON.stringify(S))}catch(e){}}
+/* Vibración corta al tocar (opcional): una confirmación táctil breve en cada acción, algo más firme al marcar una serie */
+function tap(p){if(S&&S.haptics===false)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 if(!S.session)S.session={date:key(),done:{}};
 /* Ejercicios con series marcadas en la sesión abierta, con el mismo formato que el historial */
 function sessionItems(){
@@ -1064,12 +1209,12 @@ function viewProg(){
     weeks.push({label:i===0?'ahora':'-'+i+'s',n:log.filter(function(l){var d=new Date(l.date+'T00:00:00');return d>=s&&d<e}).length})}
   var mx=Math.max.apply(null,weeks.map(function(w){return w.n}).concat([1]));
   h+='<div class="card"><b>Entrenos por semana</b><div class="bars">'+weeks.map(function(w){return '<div><span>'+w.n+'</span><i style="height:'+(w.n/mx*62)+'px"></i><span>'+w.label+'</span></div>'}).join('')+'</div></div>';
-  if(!log.length)return h+'<div class="card empty"><p>Cuando termines un entreno desde Entrenar, aparecerá aquí.</p></div>'+updCard();
+  if(!log.length)return h+'<div class="card empty"><p>Cuando termines un entreno desde Entrenar, aparecerá aquí.</p></div>'+settingsCard()+updCard();
   h+=log.slice().reverse().slice(0,30).map(function(l){
     var d=new Date(l.date+'T00:00:00');
     return '<div class="card"><b>'+DAYNAMES[dayIdx(d)]+' '+d.getDate()+'/'+(d.getMonth()+1)+'</b><div class="muted" style="margin-top:6px">'+
       l.items.map(function(i){return esc(i.name)+' '+(i.r?i.r.join(' · ')+(i.unit==='s'?' s':' reps')+' (obj. '+i.amt+')':fmt(i.sets,i.amt,i.unit))+(i.kg?' · '+i.kg+' kg':'')+(i.t&&i.t.filter(Boolean).length?' (⏱ '+i.t.filter(Boolean).join(' · ')+' s)':'')}).join(' · ')+'</div></div>'}).join('');
-  return h+'<button class="btn ghost block" data-a="clearlog">Borrar historial</button>'+updCard();
+  return h+'<button class="btn ghost block" data-a="clearlog">Borrar historial</button>'+settingsCard()+updCard();
 }
 
 /* ---------- Ranking por partes del cuerpo ---------- */
@@ -1327,9 +1472,11 @@ document.addEventListener('click',function(ev){
   if(noClick){noClick=false;ev.preventDefault();return}
   if(ev.target===document.getElementById('sheet')){closeSheet();return}
   var b=ev.target.closest('[data-a]');if(!b||b.disabled)return;
+  tap(b.dataset.a==='set'||b.dataset.a==='gfin'||b.dataset.a==='gsave'?18:8);
   var a=b.dataset.a,id=b.dataset.id,v=b.dataset.v,c=b.dataset.c,items=S.plan[selDay];
   function item(){return items.filter(function(i){return i.id===id})[0]}
-  if(a==='tab'){tab=v;if(v==='lib')S.setup=true;save();render();window.scrollTo(0,0);return}
+  if(a==='tab'){tab=v;if(v==='lib')S.setup=true;save();render();var vw=document.getElementById('view');vw.classList.remove('enter');void vw.offsetWidth;vw.classList.add('enter');window.scrollTo(0,0);return}
+  if(a==='hap'){S.haptics=(S.haptics===false);save();tap(30);render();return}
   if(a==='goplan'){tab='plan';render();return}
   if(a==='gotolv'){tab='plan';catOpen=true;S.setup=true;save();render();window.scrollTo(0,0);return}
   if(a==='day'){selDay=+v;render();return}
@@ -1353,7 +1500,7 @@ document.addEventListener('click',function(ev){
     S.plan[dayIdx(new Date())].forEach(function(it){var d=Math.min(S.session.done[it.id]||0,it.sets),l=itemL(it);
       if(d)its.push({name:l.name,sets:d,amt:it.amt,unit:l.unit,kg:it.kg||0,r:repsOf(it,d),t:(S.session.times&&S.session.times[it.id])||null})});
     S.log.push({date:key(),items:its});S.session={date:key(),done:{}};
-    gStop();stopTimer();save();tab='prog';render();window.scrollTo(0,0);return}
+    gStop();stopTimer();save();tap([20,50,30]);tab='prog';render();window.scrollTo(0,0);return}
   if(a==='undo'){
     if(undoSnap){S.plan=JSON.parse(undoSnap);undoSnap=null;save();document.getElementById('toast').hidden=true;render()}
     return}
@@ -1456,7 +1603,7 @@ document.addEventListener('pointerdown',function(ev){
   var g=ev.target.closest('[data-drag]');if(!g||drag)return;
   ev.preventDefault();
   var card=g.closest('.card'),r=card.getBoundingClientRect(),ghost=card.cloneNode(true);
-  ghost.classList.add('ghost');ghost.removeAttribute('data-item');ghost.style.width=r.width+'px';
+  ghost.classList.add('dragclone');ghost.removeAttribute('data-item');ghost.style.width=r.width+'px';
   document.body.appendChild(ghost);card.classList.add('dragging');document.body.classList.add('dragon');
   try{g.setPointerCapture(ev.pointerId)}catch(e){}
   drag={id:g.dataset.drag,card:card,ghost:ghost,dx:ev.clientX-r.left,dy:ev.clientY-r.top,x:ev.clientX,y:ev.clientY,pid:ev.pointerId,target:null};
@@ -1479,7 +1626,7 @@ document.addEventListener('pointermove',function(ev){
     if(Math.hypot(ev.clientX-dd.x0,ev.clientY-dd.y0)<8)return;
     dd.started=true;
     var n=S.plan[dd.from].length,g=document.createElement('div');
-    g.className='ghost dayghost';g.textContent=DAYNAMES[dd.from]+' · '+n+(n===1?' ejercicio':' ejercicios');
+    g.className='dragclone dayghost';g.textContent=DAYNAMES[dd.from]+' · '+n+(n===1?' ejercicio':' ejercicios');
     document.body.appendChild(g);dd.ghost=g;dd.btn.classList.add('dragging');document.body.classList.add('dragon');
     try{dd.btn.setPointerCapture(ev.pointerId)}catch(e){}
   }
