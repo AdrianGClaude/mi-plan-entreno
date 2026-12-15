@@ -210,7 +210,7 @@ input,select{font:inherit;color:var(--fg);background:var(--surface);border:1px s
 /* ---------- Actualizaciones ----------
    APP_VERSION se sube en cada versión publicada. La app descarga la página publicada, lee su versión
    y, si es distinta, avisa y recarga. El plan y el historial están en el almacenamiento del navegador y se mantienen. */
-var APP_VERSION='2026-12-02.2';
+var APP_VERSION='2026-12-15.1';
 /* Versiones con formato AAAA-MM-DD.N: solo cuenta como actualización una versión MÁS NUEVA, nunca una distinta */
 function newerThan(a,b){
   var x=String(a).split('.'),y=String(b).split('.');
@@ -365,7 +365,7 @@ pushv:{name:'Empuje vertical',sub:'Hombros y pino',eq:'Pared',lv:[
 vtap:{name:'V-taps en pike',sub:'Hombros y estabilidad',eq:'Sin material',lv:[
  L('V-taps en pike con rodillas flexionadas','reps',6,['hombros'],['serrato','trapecio','triceps','abs','oblicuos'],'Cadera alta en forma de V y manos en el suelo, con las rodillas algo flexionadas. Levanta una mano para tocar el pie contrario y alterna sin perder la posición.'),
  L('V-taps en pike','reps',6,['hombros'],['serrato','trapecio','triceps','abs','oblicuos','antebrazo'],'Piernas estiradas y cadera alta. Levanta una mano para tocar el pie contrario y alterna lados con el peso sobre los brazos.')]},
-dips:{name:'Fondos',sub:'Tríceps y pecho inferior',eq:'Banco o sillas',lv:[
+dips:{name:'Fondos',sub:'Tríceps y pecho inferior',eq:'Paralelas, banco o sillas',lv:[
  L('Fondo en banco, rodillas flexionadas','reps',12,['triceps'],['hombros','pecho'],'Codos hacia atrás, espalda pegada al banco.'),
  L('Fondo en banco, piernas estiradas','reps',12,['triceps'],['hombros','pecho'],'Talones en el suelo. No dejes que los hombros suban hacia las orejas.'),
  L('Fondo en banco, pies elevados','reps',10,['triceps'],['hombros','pecho'],'Pies sobre otra silla. Mucha más carga.'),
@@ -446,7 +446,6 @@ dbsquat:{name:'Piernas con mancuerna',sub:'Cuádriceps y glúteos',eq:'Una mancu
  L('Zancada atrás con mancuerna','reps',10,['cuadriceps','gluteos'],['aductores','isquios','abs','gemelos'],'Mancuerna al pecho. Da un paso atrás y baja la rodilla casi hasta el suelo. Mismas repeticiones con cada pierna.'),
  L('Sentadilla búlgara con mancuerna','reps',8,['cuadriceps','gluteos'],['aductores','isquios','abs','gemelos'],'Pie trasero sobre una silla y la mancuerna al pecho. Mismas repeticiones con cada pierna.')]},
 dbhinge:{name:'Glúteos e isquios con mancuerna',sub:'Cadena posterior',eq:'Una mancuerna',db:true,lv:[
- L('Peso muerto rumano con mancuerna','reps',12,['isquios','gluteos'],['lumbar','antebrazo','trapecio'],'Mancuerna cerca de las piernas, espalda neutra y cadera hacia atrás con las rodillas casi rectas. Sube apretando los glúteos.'),
  L('Hip thrust con mancuerna (espalda en el sofá)','reps',12,['gluteos'],['isquios','cuadriceps','abs'],'Mancuerna sobre la cadera. Empuja con los talones y aprieta arriba durante 1 segundo.'),
  L('Peso muerto a una pierna con mancuerna','reps',8,['isquios','gluteos'],['lumbar','aductores','abs','gemelos','antebrazo'],'Cadera hacia atrás con la pierna libre estirada. Mismas repeticiones con cada pierna.')]},
 dbcurl:{name:'Bíceps con mancuerna',sub:'Curl',eq:'Una mancuerna',db:true,lv:[
@@ -463,7 +462,29 @@ dbcarry:{name:'Acarreos con mancuerna',sub:'Agarre y estabilidad',eq:'Una mancue
 dbcore:{name:'Core con mancuerna',sub:'Abdomen y oblicuos',eq:'Una mancuerna',db:true,lv:[
  L('Crunch con mancuerna en el pecho','reps',15,['abs'],['flexores'],'Sujeta la mancuerna sobre el pecho y sube el torso despegando los omóplatos del suelo.'),
  L('Giro ruso con mancuerna','reps',20,['oblicuos','abs'],['flexores','hombros'],'Sentado con el torso inclinado y los pies apoyados o elevados. Lleva la mancuerna de lado a lado.'),
- L('Leñador con mancuerna','reps',12,['oblicuos','abs'],['hombros','gluteos','cuadriceps'],'Lleva la mancuerna en diagonal de la cadera a por encima del hombro contrario girando el tronco. Mismas repeticiones a cada lado.')]}
+ L('Leñador con mancuerna','reps',12,['oblicuos','abs'],['hombros','gluteos','cuadriceps'],'Lleva la mancuerna en diagonal de la cadera a por encima del hombro contrario girando el tronco. Mismas repeticiones a cada lado.')]},
+
+/* ---- Con barra olímpica y discos (los kg incluyen la barra) ---- */
+bbsquat:{name:'Piernas con barra',sub:'Cuádriceps y glúteos',eq:'Barra olímpica, discos y soportes',db:true,lv:[
+ L('Sentadilla con barra','reps',8,['cuadriceps','gluteos'],['aductores','abs','lumbar','isquios'],'Barra sobre la parte alta de la espalda y pies al ancho de hombros. Baja con la espalda neutra hasta que el muslo quede paralelo y sube empujando el suelo. Sácala de unos soportes o de un rack, y colócales topes de seguridad.'),
+ L('Zancada con barra','reps',10,['cuadriceps','gluteos'],['aductores','isquios','abs','gemelos'],'Barra a la espalda. Da un paso largo, baja la rodilla trasera casi hasta el suelo y vuelve. Mismas repeticiones con cada pierna.'),
+ L('Sentadilla búlgara con barra','reps',8,['cuadriceps','gluteos'],['aductores','isquios','abs','gemelos'],'Pie trasero sobre un banco o una silla firme y la barra a la espalda. Mismas repeticiones con cada pierna.')]},
+bbhinge:{name:'Glúteos e isquios con barra',sub:'Cadena posterior',eq:'Barra olímpica, discos y un banco o sofá',db:true,lv:[
+ L('Hip thrust con barra','reps',10,['gluteos'],['isquios','cuadriceps','aductores','abs','lumbar'],'Espalda alta apoyada en un banco o sofá y la barra sobre la cadera con una almohadilla. Empuja con los talones y aprieta los glúteos arriba durante 1 segundo.'),
+ L('Peso muerto con barra','reps',6,['gluteos','isquios','lumbar'],['cuadriceps','aductores','trapecio','antebrazo','abs'],'Barra pegada a las espinillas y espalda neutra. Empuja el suelo con las piernas, estira la cadera y baja con control. Es el peso muerto desde el suelo, con flexión de rodillas.')]},
+bbpress:{name:'Press con barra',sub:'Pecho y hombros',eq:'Barra olímpica, discos y soportes',db:true,lv:[
+ L('Press de suelo con barra','reps',8,['pecho'],['triceps','hombros','serrato'],'Tumbado en el suelo con las rodillas flexionadas. Baja hasta que los codos toquen el suelo y empuja sin arquear la espalda. Sácala de unos soportes o pide ayuda para colocarla.'),
+ L('Press militar con barra de pie','reps',8,['hombros'],['triceps','trapecio','serrato','abs'],'De pie, glúteos y abdomen firmes. Sube la barra desde los hombros por delante de la cara hasta estirar los brazos sin arquear la espalda.'),
+ L('Push press con barra','reps',6,['hombros','triceps'],['cuadriceps','gluteos','trapecio','abs'],'Flexiona un poco las rodillas y usa el impulso de las piernas para subir la barra. Baja con control.')]},
+bbrow:{name:'Remo con barra',sub:'Espalda',eq:'Barra olímpica y discos',db:true,lv:[
+ L('Remo con barra inclinado','reps',8,['dorsales','trapecio'],['biceps','lumbar','antebrazo','hombros'],'Torso inclinado unos 45° con la espalda plana y la barra colgando. Tira hacia el ombligo juntando los omóplatos y baja con control.'),
+ L('Remo con barra agarre supino','reps',8,['dorsales','biceps'],['trapecio','lumbar','antebrazo','hombros'],'Igual, con las palmas hacia ti y los codos pegados al cuerpo. Carga más el dorsal y el bíceps.')]},
+bbcurl:{name:'Bíceps con barra',sub:'Curl',eq:'Barra olímpica y discos',db:true,lv:[
+ L('Curl de bíceps con barra','reps',10,['biceps'],['antebrazo'],'De pie, codos pegados al cuerpo y sin balancear el torso. Sube la barra hasta los hombros y baja despacio.'),
+ L('Curl de bíceps con barra y bajada lenta','reps',8,['biceps'],['antebrazo'],'Sube normal y baja en 4 segundos.')]},
+bbtri:{name:'Tríceps con barra',sub:'Extensiones y press',eq:'Barra olímpica y discos',db:true,lv:[
+ L('Press francés con barra en el suelo','reps',10,['triceps'],['hombros','pecho'],'Tumbado, baja la barra hacia la frente con los codos fijos y extiende. Usa poco peso al principio.'),
+ L('Press cerrado con barra en el suelo','reps',8,['triceps','pecho'],['hombros','serrato'],'Tumbado, manos al ancho de hombros y codos cerca del cuerpo. Baja hasta que los codos toquen el suelo y empuja.')]}
 };
 /* Músculos concretos de cada nivel (anatomía y estudios de EMG). Las etiquetas p/s de arriba resumen esto por zonas del cuerpo. */
 var DET={
@@ -612,7 +633,7 @@ function varChips(base,vi,a){
   return '<div class="muted" style="margin-top:10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Técnica · cambia los músculos</div><div class="chips" style="margin-top:4px">'+
     base.v.map(function(v,i){return '<button class="chip" '+a+' data-vi="'+i+'" aria-pressed="'+(cv===i)+'">'+esc(v.k)+'</button>'}).join('')+'</div>';
 }
-var CHORDER=['push','pushv','vtap','dips','pullv','pullh','squat','hinge','calf','coreS','coreD','coreV','seat','coreL','dbpress','dbrow','dbsquat','dbhinge','dbcurl','dbtri','dbcarry','dbcore'];
+var CHORDER=['push','pushv','vtap','dips','pullv','pullh','squat','hinge','calf','coreS','coreD','coreV','seat','coreL','dbpress','dbrow','dbsquat','dbhinge','dbcurl','dbtri','dbcarry','dbcore','bbsquat','bbhinge','bbpress','bbrow','bbcurl','bbtri'];
 
 /* Nombres en inglés para la búsqueda (clave = nombre en español del nivel) */
 var ALIAS={
@@ -633,7 +654,7 @@ var ALIAS={
  'Sentadilla asistida (agarrado a una puerta)':'assisted squat','Sentadilla':'squat bodyweight squat air squat','Sentadilla con pausa':'pause squat paused squat',
  'Sentadilla búlgara':'bulgarian split squat','Pistol asistida':'assisted pistol squat','Pistol squat':'pistol single leg squat',
  'Puente de glúteo':'glute bridge','Puente a una pierna':'single leg glute bridge','Puente a una pierna con hombros elevados':'elevated glute bridge hip thrust single leg',
- 'Peso muerto a una pierna':'single leg deadlift rdl romanian deadlift','Curl nórdico excéntrico':'negative nordic curl eccentric nordic','Curl nórdico':'nordic hamstring curl nordic curl',
+ 'Peso muerto a una pierna':'single leg deadlift','Curl nórdico excéntrico':'negative nordic curl eccentric nordic','Curl nórdico':'nordic hamstring curl nordic curl',
  'Elevación de talones':'calf raise heel raise','Elevación de talones a una pierna':'single leg calf raise','Elevación de talones a una pierna en escalón':'single leg calf raise step deficit',
  'Plancha sobre rodillas':'knee plank','Plancha con brazos rectos':'straight arm plank high plank full plank','Plancha sobre antebrazos':'plank forearm plank elbow plank',
  'Hollow body':'hollow hold hollow body hold','Hollow body con brazos arriba':'hollow body arms overhead','L-sit en el suelo':'floor l-sit lsit l sit',
@@ -656,7 +677,6 @@ var ALIAS={
  'Sentadilla goblet con mancuerna':'goblet squat dumbbell squat',
  'Zancada atrás con mancuerna':'reverse lunge dumbbell lunge',
  'Sentadilla búlgara con mancuerna':'dumbbell bulgarian split squat',
- 'Peso muerto rumano con mancuerna':'dumbbell romanian deadlift rdl',
  'Hip thrust con mancuerna (espalda en el sofá)':'dumbbell hip thrust glute bridge',
  'Peso muerto a una pierna con mancuerna':'single leg dumbbell deadlift',
  'Curl de bíceps con mancuerna':'dumbbell bicep curl biceps curl',
@@ -669,11 +689,18 @@ var ALIAS={
  'Paseo con la mancuerna sobre la cabeza':'overhead carry waiter walk',
  'Crunch con mancuerna en el pecho':'weighted crunch dumbbell crunch',
  'Giro ruso con mancuerna':'russian twist',
- 'Leñador con mancuerna':'woodchop wood chop'};
+ 'Leñador con mancuerna':'woodchop wood chop',
+ 'Sentadilla con barra':'barbell back squat back squat squat','Zancada con barra':'barbell lunge walking lunge','Sentadilla búlgara con barra':'barbell bulgarian split squat',
+ 'Hip thrust con barra':'barbell hip thrust glute bridge','Peso muerto con barra':'barbell deadlift conventional deadlift deadlift',
+ 'Press de suelo con barra':'barbell floor press','Press militar con barra de pie':'barbell overhead press ohp standing press shoulder press','Push press con barra':'barbell push press',
+ 'Remo con barra inclinado':'barbell bent over row pendlay row','Remo con barra agarre supino':'underhand barbell row yates row',
+ 'Curl de bíceps con barra':'barbell curl biceps curl','Curl de bíceps con barra y bajada lenta':'slow negative barbell curl',
+ 'Press francés con barra en el suelo':'barbell skull crusher lying triceps extension','Press cerrado con barra en el suelo':'close grip floor press close grip bench'};
 var CHALIAS={push:'push-ups horizontal push chest',pushv:'vertical push shoulders handstand',dips:'dips triceps',pullv:'pull-ups vertical pull lats',pullh:'rows horizontal pull',
  squat:'squat legs lower body',hinge:'posterior chain glutes hamstrings',calf:'calves',coreS:'core static planks',coreD:'core leg raises abs',coreV:'abs v-ups v-taps',coreL:'core side lateral lower back',vtap:'v-taps pike shoulders',seat:'seated leg lifts core hands support',
  dbpress:'dumbbell press chest shoulders',dbrow:'dumbbell row back',dbsquat:'dumbbell squat legs',dbhinge:'dumbbell deadlift glutes hamstrings',
- dbcurl:'dumbbell curl biceps',dbtri:'dumbbell triceps',dbcarry:'dumbbell carry grip',dbcore:'dumbbell core abs obliques'};
+ dbcurl:'dumbbell curl biceps',dbtri:'dumbbell triceps',dbcarry:'dumbbell carry grip',dbcore:'dumbbell core abs obliques',
+ bbsquat:'barbell squat legs',bbhinge:'barbell hip thrust deadlift glutes hamstrings',bbpress:'barbell press chest shoulders',bbrow:'barbell row back',bbcurl:'barbell curl biceps',bbtri:'barbell triceps skull crusher'};
 var MNE={pecho:'chest',hombros:'shoulders delts',biceps:'biceps',triceps:'triceps',antebrazo:'forearm',abs:'abs abdominals',oblicuos:'obliques',flexores:'hip flexors',cuadriceps:'quads quadriceps',trapecio:'traps trapezius',dorsales:'lats back',lumbar:'lower back',gluteos:'glutes',isquios:'hamstrings',gemelos:'calves',serrato:'serratus anterior',aductores:'adductors inner thigh'};
 
 /* ---------- Programas por objetivo ---------- */
@@ -686,11 +713,11 @@ var PROGS=[
    0:[{c:'push',l:3,sets:3,amt:8},{c:'vtap',l:1,sets:4,amt:6},{c:'coreL',l:0,sets:3,amt:30},{c:'pullh',l:0,sets:3,amt:8},{c:'pushv',l:2,sets:3,amt:10},{c:'seat',l:1,sets:2,amt:10},{c:'coreS',l:1,sets:3,amt:45}],
    2:['pullv','pullh','dips','vtap','coreD'],
    4:['push','pushv','dips','pullh','coreL']}},
- {id:'manc',name:'Entrenamiento para Adrián',desc:'4 días con una mancuerna grande y barra de dominadas. Lunes y jueves, tren superior. Martes y viernes, piernas y core.',days:{
-   0:[{c:'pullv',l:4,sets:3,amt:3},{c:'push',l:3,sets:3,amt:10},{c:'dbrow',l:0,sets:3,amt:10},{c:'dbpress',l:1,sets:3,amt:8},{c:'dips',l:1,sets:3,amt:10},{c:'coreS',l:2,sets:3,amt:40}],
-   1:[{c:'dbsquat',l:0,sets:4,amt:12},{c:'dbhinge',l:0,sets:3,amt:12},{c:'dbsquat',l:1,sets:3,amt:10},{c:'calf',l:1,sets:3,amt:15},{c:'coreD',l:2,sets:3,amt:10},{c:'dbcore',l:1,sets:3,amt:20}],
-   3:[{c:'pullv',l:2,sets:3,amt:4},{c:'dbpress',l:0,sets:3,amt:10},{c:'dbrow',l:1,sets:3,amt:8},{c:'pushv',l:0,sets:3,amt:8},{c:'dbcurl',l:0,sets:3,amt:12},{c:'dbtri',l:0,sets:3,amt:12},{c:'dbcarry',l:0,sets:3,amt:30}],
-   4:[{c:'dbsquat',l:2,sets:3,amt:8},{c:'dbhinge',l:1,sets:3,amt:12},{c:'dbhinge',l:2,sets:3,amt:8},{c:'calf',l:0,sets:3,amt:20},{c:'coreV',l:0,sets:3,amt:16},{c:'coreL',l:1,sets:3,amt:30}]}}
+ {id:'manc',name:'Entrenamiento para Adrián',desc:'4 días con barra olímpica, barra de dominadas y fondos. Lunes y jueves, tren superior. Martes y viernes, piernas y core.',days:{
+   0:[{c:'pullv',l:4,sets:3,amt:3},{c:'bbpress',l:0,sets:3,amt:8},{c:'bbrow',l:0,sets:3,amt:8},{c:'dips',l:3,sets:3,amt:6},{c:'coreS',l:2,sets:3,amt:40}],
+   1:[{c:'bbsquat',l:0,sets:4,amt:8},{c:'bbhinge',l:0,sets:3,amt:10},{c:'bbsquat',l:1,sets:3,amt:10},{c:'calf',l:1,sets:3,amt:15},{c:'coreD',l:2,sets:3,amt:10},{c:'coreS',l:3,sets:3,amt:30}],
+   3:[{c:'pullv',l:2,sets:3,amt:4},{c:'bbpress',l:1,sets:3,amt:8},{c:'bbrow',l:1,sets:3,amt:8},{c:'dips',l:4,sets:3,amt:6},{c:'bbcurl',l:0,sets:3,amt:10},{c:'bbtri',l:0,sets:3,amt:10},{c:'coreL',l:1,sets:3,amt:30}],
+   4:[{c:'bbsquat',l:2,sets:3,amt:8},{c:'bbhinge',l:1,sets:3,amt:6},{c:'hinge',l:2,sets:3,amt:10},{c:'calf',l:0,sets:3,amt:20},{c:'coreV',l:0,sets:3,amt:16}]}}
 ];
 
 /* ---------- Estado ---------- */
@@ -704,7 +731,10 @@ function itemLv(it){return it.lvl!=null?it.lvl:S.lv[it.chain]}
 function itemL(it){return effL(CH[it.chain].lv[itemLv(it)],it.v)}
 /* Peso inicial (kg) sugerido para cada ejercicio con mancuerna, según el nivel. Se ajusta en la pestaña Semana. */
 var DBKG={'dbrow:0':14,'dbrow:1':12,'dbrow:2':10,'dbpress:0':12,'dbpress:1':8,'dbpress:2':8,
- 'dbsquat:0':16,'dbsquat:1':12,'dbsquat:2':12,'dbhinge:0':16,'dbhinge:1':20,'dbhinge:2':10,
+ 'dbsquat:0':16,'dbsquat:1':12,'dbsquat:2':12,'dbhinge:0':20,'dbhinge:1':10,
+ /* barra olímpica: kg totales incluyendo la barra (se supone de 20 kg) */
+ 'bbsquat:0':40,'bbsquat:1':25,'bbsquat:2':25,'bbhinge:0':50,'bbhinge:1':60,'bbpress:0':30,'bbpress:1':20,'bbpress:2':25,
+ 'bbrow:0':30,'bbrow:1':25,'bbcurl:0':20,'bbcurl:1':20,'bbtri:0':20,'bbtri:1':25,
  'dbcurl:0':8,'dbcurl:1':6,'dbcurl:2':8,'dbtri:0':8,'dbtri:1':6,'dbtri:2':8,
  'dbcarry:0':20,'dbcarry:1':8,'dbcore:0':8,'dbcore:1':6,'dbcore:2':6};
 function buildPlan(p){
@@ -718,12 +748,30 @@ function buildPlan(p){
 var S;
 try{S=JSON.parse(localStorage.getItem('calistenia-v1'))}catch(e){S=null}
 if(!S||!S.plan){
-  S={v:6,lv:{},rest:0,setup:true,log:[],session:{date:key(),done:{}}};
+  S={v:7,lv:{},rest:0,setup:true,log:[],session:{date:key(),done:{}}};
   CHORDER.forEach(function(c){S.lv[c]=CH[c].db?0:1});
   S.plan=buildPlan(PROGS.filter(function(p){return p.id==='manc'})[0]);S.planName='Entrenamiento para Adrián';
 }
 function save(){try{localStorage.setItem('calistenia-v1',JSON.stringify(S))}catch(e){}}
-if(!S.session||S.session.date!==key())S.session={date:key(),done:{}};
+if(!S.session)S.session={date:key(),done:{}};
+/* Ejercicios con series marcadas en la sesión abierta, con el mismo formato que el historial */
+function sessionItems(){
+  var out=[];
+  for(var d in S.plan)S.plan[d].forEach(function(it){
+    var n=Math.min((S.session.done||{})[it.id]||0,it.sets);if(!n||!CH[it.chain])return;
+    var l=itemL(it);
+    out.push({name:l.name,sets:n,amt:it.amt,unit:l.unit,kg:it.kg||0,r:repsOf(it,n),t:(S.session.times&&S.session.times[it.id])||null});
+  });
+  return out;
+}
+/* Si quedó un entreno de otro día con series marcadas y sin guardar, se guarda solo con su fecha */
+function closeOldSession(){
+  if(S.session.date===key())return false;
+  var its=sessionItems();
+  if(its.length){S.log.push({date:S.session.date,items:its,auto:true});S.log.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+  S.session={date:key(),done:{}};
+  return true;
+}
 /* Migración desde la versión anterior: nuevo nivel en Core estático y Superman por tiempo */
 if(!S.v){
   if(S.lv.coreS>=1)S.lv.coreS++;
@@ -748,8 +796,13 @@ if(S.v<6){
     if(CH[it.chain]&&CH[it.chain].db&&!it.kg){var k6=DBKG[it.chain+':'+itemLv(it)];if(k6)it.kg=k6}});
   S.v=6;
 }
+/* v7: plan rehecho para barra olímpica, barra de dominadas y fondos, sin ejercicios rumanos (se carga una sola vez) */
+if(S.v<7){var mp7=PROGS.filter(function(p){return p.id==='manc'})[0];S.plan=buildPlan(mp7);S.planName=mp7.name;S.setup=true;if(S.lv.dbhinge>1)S.lv.dbhinge=1;S.v=7}
 CHORDER.forEach(function(c){if(S.lv[c]==null)S.lv[c]=CH[c].db?0:Math.min(1,CH[c].lv.length-1)});
+closeOldSession();
 save();
+/* la app puede quedarse abierta de un día para otro */
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&!G&&closeOldSession()){save();render()}});
 
 var tab='hoy',selDay=dayIdx(new Date()),open={},peek={},pvar={},askProg=null,query='',sheetQ='';
 function fmt(sets,amt,u){return sets+' × '+amt+(u==='s'?' s':' reps')}
@@ -771,7 +824,7 @@ function tick(){
 
 /* ---------- Entrenamiento guiado ---------- */
 /* Descanso recomendado (s) por progresión: más largo en movimientos exigentes, más corto en core y gemelos */
-var REST={push:90,pushv:120,vtap:60,dips:90,pullv:120,pullh:90,squat:90,hinge:75,calf:45,coreS:60,coreD:60,coreV:45,seat:60,coreL:45,dbpress:90,dbrow:75,dbsquat:90,dbhinge:75,dbcurl:60,dbtri:60,dbcarry:60,dbcore:45};
+var REST={push:90,pushv:120,vtap:60,dips:90,pullv:120,pullh:90,squat:90,hinge:75,calf:45,coreS:60,coreD:60,coreV:45,seat:60,coreL:45,dbpress:90,dbrow:75,dbsquat:90,dbhinge:75,dbcurl:60,dbtri:60,dbcarry:60,dbcore:45,bbsquat:120,bbhinge:90,bbpress:90,bbrow:90,bbcurl:60,bbtri:60};
 function restFor(it){return S.rest>0?S.rest:(REST[it.chain]||90)}
 var G=null,gInt=null,wake=null;
 function gItem(q){return S.plan[dayIdx(new Date())].filter(function(i){return i.id===q.id})[0]}
@@ -1019,7 +1072,10 @@ function viewProg(){
 var PCT={
  push:[0,5,12,22,45,62,78,90,99],pushv:[0,12,28,50,75,97],vtap:[0,25,50],dips:[0,6,16,32,55,72,90],
  pullv:[0,5,14,26,40,70,84,95,99.8],pullh:[0,6,16,34,58,90],squat:[0,8,18,34,56,76,94],hinge:[0,10,24,42,60,78,96],calf:[0,20,45,70],
- coreS:[0,8,16,30,48,64,85,97],coreD:[0,12,28,48,72,95],coreV:[0,30,55,78],seat:[0,35,70],coreL:[0,15,35,58,80]};
+ coreS:[0,8,16,30,48,64,85,97],coreD:[0,12,28,48,72,95],coreV:[0,30,55,78],seat:[0,35,70],coreL:[0,15,35,58,80],
+ /* con mancuerna: valores para el peso de referencia (DBKG); con más o menos kilos la puntuación sube o baja en proporción */
+ dbpress:[0,25,45,65],dbrow:[0,22,40,60],dbsquat:[0,22,40,60],dbhinge:[0,25,45],dbcurl:[0,22,38,55],dbtri:[0,22,38,55],dbcarry:[0,30,55],dbcore:[0,15,30,48],
+ bbsquat:[0,25,45,65],bbhinge:[0,25,50],bbpress:[0,25,45,65],bbrow:[0,28,55],bbcurl:[0,28,50],bbtri:[0,28,50]};
 var RANKS=[{n:'Hierro',min:0,c:'#7d7468'},{n:'Bronce',min:10,c:'#b0693a'},{n:'Plata',min:25,c:'#9aa6b8'},{n:'Oro',min:45,c:'#dcaa30'},
  {n:'Platino',min:65,c:'#2fa89e'},{n:'Esmeralda',min:80,c:'#2aa862'},{n:'Diamante',min:90,c:'#4f9cf5'},{n:'Maestro',min:96,c:'#a855dc'},
  {n:'Gran Maestro',min:98.5,c:'#e0494c'},{n:'Aspirante',min:99.7,c:'#f0b93a'}];
@@ -1046,36 +1102,44 @@ function emblem(r,size){
 var OLDN={'Plancha':['coreS',2],'Superman':['coreL',0],'Flexión pike (cadera alta)':['pushv',0],'V-taps':['coreV',1]};
 
 var selPart='pecho';
+/* Historial más las series que llevas marcadas hoy: el ranking sube al momento, sin esperar a guardar */
+function rankEntries(){
+  var l=S.log.slice();
+  if(S.session&&S.session.date===key()){var its=sessionItems();if(its.length)l.push({date:key(),items:its})}
+  return l;
+}
 /* Mejor registro del historial por progresión: el nivel más alto con su marca */
 function histBest(){
   var nm={},best={};
   CHORDER.forEach(function(c){CH[c].lv.forEach(function(l,i){nm[l.name]=[c,i,0];(l.v||[]).forEach(function(x,vi){if(vi)nm[effL(l,vi).name]=[c,i,vi]})})});
   for(var k in OLDN)nm[k]=OLDN[k];
-  S.log.forEach(function(e){e.items.forEach(function(i){
-    var m=nm[i.name];if(!m||!i.sets||!PCT[m[0]])return; /* los ejercicios con mancuerna no puntúan: no hay referencia estándar sin el peso */
+  rankEntries().forEach(function(e){e.items.forEach(function(i){
+    var m=nm[i.name];if(!m||!i.sets||!PCT[m[0]])return;
     /* cuenta lo que hiciste de verdad: la media de repeticiones (o segundos) de tus series */
     var rv=(i.r||[]).filter(function(x){return typeof x==='number'}),eff=rv.length?rv.reduce(function(a,x){return a+x},0)/rv.length:i.amt;
     var c=m[0],lv=m[1],L=CH[c].lv[lv],f=Math.min(1,eff/L.amt),sc=PCT[c][lv]+f*(PCT[c][lv+1]-PCT[c][lv]);
-    if(!best[c]||sc>best[c].sc)best[c]={sc:sc,lv:lv,vi:m[2]||0,f:f,amt:Math.round(eff*10)/10,sets:i.sets,unit:L.unit,name:effL(L,m[2]).name,date:e.date};
+    if(CH[c].db){var ref=DBKG[c+':'+lv],kf=(i.kg&&ref)?Math.max(.5,Math.min(1.6,i.kg/ref)):1;sc=Math.min(97,sc*kf)}
+    if(!best[c]||sc>best[c].sc)best[c]={sc:sc,lv:lv,vi:m[2]||0,f:f,amt:Math.round(eff*10)/10,kg:i.kg||0,sets:i.sets,unit:L.unit,name:effL(L,m[2]).name,date:e.date};
   })});
   return best;
 }
 function rankBar(r){return '<div class="rkbar" role="img" aria-label="Progreso hacia el siguiente rango"><i style="width:'+Math.round(r.prog*100)+'%;background:'+RANKS[r.i].c+'"></i></div>'}
 var MORDER=['pecho','hombros','serrato','trapecio','dorsales','lumbar','biceps','triceps','antebrazo','abs','oblicuos','flexores','cuadriceps','aductores','gluteos','isquios','gemelos'];
-/* Cada músculo puntúa con las progresiones que lo trabajan: como principal pesa 1 y cuenta la marca entera;
-   como secundario pesa 0,4 y cuenta el 75 % de la marca. */
+/* El rango de cada músculo es su mejor marca entre los ejercicios que lo trabajan: como principal cuenta entera
+   y como secundario el 60 %. Así entrenar más nunca baja un rango. */
 function muscleData(best){
   var out={};
   MORDER.forEach(function(m){
-    var items=[],num=0,den=0;
+    var items=[],top=0;
     CHORDER.forEach(function(c){
       var b=best[c];if(!b)return;
       var l=effL(CH[c].lv[b.lv],b.vi),role=l.p.indexOf(m)>-1?'p':l.s.indexOf(m)>-1?'s':null;
       if(!role)return;
-      var w=role==='p'?1:0.4,v=b.sc*(role==='p'?1:0.75);
-      num+=w*v;den+=w;items.push({c:c,b:b,role:role,v:v});
+      var v=b.sc*(role==='p'?1:0.6);
+      if(v>top)top=v;items.push({c:c,b:b,role:role,v:v});
     });
-    out[m]={pct:den?num/den:0,items:items};
+    items.sort(function(a,b){return b.v-a.v});
+    out[m]={pct:top,items:items};
   });
   return out;
 }
@@ -1100,7 +1164,7 @@ function viewRank(){
   var h='<div class="card rkhero"><div class="muted">RANGO GLOBAL</div>'+
     '<div class="row" style="justify-content:center;gap:14px;margin-top:6px">'+emblem(g,64)+'<div style="text-align:left"><h2 style="font-size:34px;line-height:1;color:'+RANKS[g.i].c+'">'+g.label+'</h2><div class="muted">'+pctText(g.p)+' de quienes entrenan calistenia</div></div></div>'+
     rankBar(g)+'<div class="muted" style="margin-top:6px">'+(g.next?'Siguiente: '+g.next:'Has llegado a lo más alto')+'</div>'+
-    (S.log.length?'':'<div style="margin-top:8px">Todo empieza en Hierro IV. Guarda tus entrenos y sube de rango.</div>')+
+    (rankEntries().length?'':'<div style="margin-top:8px">Todo empieza en Hierro IV. Marca tus series y sube de rango.</div>')+
     '<div style="margin-top:12px">'+rankBody(ranks,138)+'</div><div class="muted" style="margin-top:6px">Toca un músculo para ver su detalle</div></div>';
   h+='<div class="rkgrid">'+MORDER.map(function(m){
     var r=ranks[m];
@@ -1117,12 +1181,13 @@ function viewRank(){
     if(b.f<1)goal='Llega a '+ch.lv[b.lv].amt+u+' en «'+esc(b.name)+'»';
     else if(b.lv<n-1)goal='Pasa a «'+esc(ch.lv[b.lv+1].name)+'»';
     else goal='Nivel máximo de esta progresión';
+    if(ch.db&&b.f>=1)goal='Sube 1-2 kg'+(b.lv<n-1?' o pasa a «'+esc(ch.lv[b.lv+1].name)+'»':'');
     var d=new Date(b.date+'T00:00:00');
     h+='<div class="rkchain"><div class="row"><b class="grow">'+ch.name+'</b><span class="tag '+it.role+'">'+(it.role==='p'?'Principal':'Secundario')+'</span><span style="color:'+RANKS[cr.i].c+';font-weight:600">'+cr.label+'</span></div>'+
-      '<div class="muted">Mejor registro: '+esc(b.name)+' · '+b.sets+(b.sets===1?' serie':' series')+', media '+b.amt+u+' ('+d.getDate()+'/'+(d.getMonth()+1)+')</div>'+rankBar(cr)+'<div class="muted">Siguiente objetivo: '+goal+'</div></div>';
+      '<div class="muted">Mejor registro: '+esc(b.name)+' · '+b.sets+(b.sets===1?' serie':' series')+', media '+b.amt+u+(b.kg?' con '+b.kg+' kg':'')+' ('+d.getDate()+'/'+(d.getMonth()+1)+')</div>'+rankBar(cr)+'<div class="muted">Siguiente objetivo: '+goal+'</div></div>';
   });
-  h+='</div><div class="note">Cómo funciona: cada músculo empieza en Hierro IV y puntúa con las progresiones que lo trabajan, según el nivel y la media de repeticiones que guardas en el historial. '+
-    'Un músculo principal cuenta la marca entera y uno secundario cuenta el 75 %. '+
+  h+='</div><div class="note">Cómo funciona: cada músculo empieza en Hierro IV y toma tu mejor marca entre los ejercicios que lo trabajan, según el nivel, la media de repeticiones y, con mancuerna, los kilos. '+
+    'Cuentan el historial y las series que llevas marcadas hoy. Como músculo principal cuenta la marca entera y como secundario el 60 %. '+
     'Los percentiles son estimaciones orientativas entre quienes entrenan calistenia, no datos medidos de otros usuarios.</div>';
   return h;
 }
